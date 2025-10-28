@@ -100,7 +100,7 @@ function to_param_type(::Type{Vector{T}}, json::Dict{String, Any}; stylectx=noth
 end
 
 function to_param_type(::Type{T}, strval::String; stylectx=nothing) where {T <: APIModel}
-    from_json(T, JSON.parse(strval); stylectx)
+    from_json(T, JSON.parse(strval; dicttype=Dict{String, Any}); stylectx)
 end
 
 function  to_param_type(::Type{T}, json::Dict{String,Any}; stylectx=nothing) where {T <: APIModel}
@@ -113,7 +113,7 @@ function to_param_type(::Type{Vector{T}}, strval::String, delim::String; stylect
 end
 
 function to_param_type(::Type{Vector{T}}, strval::String; stylectx=nothing) where {T}
-    elems = JSON.parse(strval)
+    elems = JSON.parse(strval; dicttype=Dict{String, Any})
     return map(x->to_param_type(T, x; stylectx), elems)
 end
 
