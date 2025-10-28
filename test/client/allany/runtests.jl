@@ -125,7 +125,7 @@ function test_debug()
             write(iob, message)
         end
         data_out_str = String(take!(iob))
-        data_out_json = JSON.parse(data_out_str)
+        data_out_json = JSON.parse(data_out_str; dicttype=Dict{String, Any})
         @test data_out_json["pet_type"] == "cat"
         @test data_out_json["hunts"] == true
         @test data_out_json["age"] == 5
@@ -140,7 +140,7 @@ function test_debug()
         end
         data_in_str = String(take!(iob))
         data_in_str = strip(split(data_in_str, "\n")[2])
-        data_in_json = JSON.parse(data_in_str)
+        data_in_json = JSON.parse(data_in_str; dicttype=Dict{String, Any})
         @test data_in_json["pet_type"] == "cat"
         @test data_in_json["hunts"] == true
         @test data_in_json["age"] == 5
@@ -152,7 +152,7 @@ function test_http_resp()
 
     @test resp.status == 200
     @test resp.headers == ["Content-Type" => "application/json"]
-    json = JSON.parse(String(copy(resp.body)))
+    json = JSON.parse(String(copy(resp.body)); dicttype=Dict{String, Any})
     @test pet_equals(OpenAPI.Clients.from_json(M.Dog, json), dog)
 end
 

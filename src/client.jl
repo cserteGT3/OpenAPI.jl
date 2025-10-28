@@ -434,7 +434,7 @@ end
 response(::Type{T}, ::Nothing, body) where {T} = response(T, true, body)
 function response(::Type{T}, is_json::Bool, body) where {T}
     (length(body) == 0) && return T()
-    response(T, is_json ? JSON.parse(String(body)) : body)::T
+    response(T, is_json ? JSON.parse(String(body); dicttype=Dict{String, Any}) : body)::T
 end
 response(::Type{String}, data::Vector{UInt8}) = String(data)
 response(::Type{T}, data::Vector{UInt8}) where {T<:Real} = parse(T, String(data))
@@ -485,7 +485,7 @@ function Base.iterate(iter::JSONChunkReader, _state=nothing)
             end
         end
         eof(iter.buffered_input) && return nothing
-        valid_json = JSON.parse(iter.buffered_input)
+        valid_json = JSON.parse(iter.buffered_input; dicttype=Dict{String, Any})
         bytes = convert(Vector{UInt8}, codeunits(JSON.json(valid_json)))
         return (bytes, iter)
     end

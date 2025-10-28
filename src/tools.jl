@@ -196,7 +196,7 @@ function generate(
     JSON.print(inp, post_json, 4)
     closewrite(inp)
     Downloads.request(url; method="POST", headers=GeneratorHeaders, input=inp, output=out, throw=true)
-    res = JSON.parse(out)
+    res = JSON.parse(out; dicttype=Dict{String, Any})
 
     url = res["link"]
     mktempdir() do extracted_dir

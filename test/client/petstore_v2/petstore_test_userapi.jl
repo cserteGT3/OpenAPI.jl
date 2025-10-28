@@ -85,7 +85,7 @@ function test_userhook(uri)
     login_result, http_resp = login_user(api, TEST_USER, "wrongpassword")
     @test http_resp.status == 200
     @test !isempty(login_result)
-    result = JSON.parse(login_result)
+    result = JSON.parse(login_result; dicttype=Dict{String, Any})
     @test startswith(result["message"], "logged in user session")
     @test result["code"] == 200
 end
@@ -102,7 +102,7 @@ function test_parallel(uri)
                     @debug("[$idx] UserApi Parallel begin")
                     login_result = login_user(api, TEST_USER, "testpassword")
                     @test !isempty(login_result)
-                    result = JSON.parse(login_result)
+                    result = JSON.parse(login_result; dicttype=Dict{String, Any})
                     @test startswith(result["message"], "logged in user session")
                     @test result["code"] == 200
 
